@@ -1,0 +1,306 @@
+/* Colours and fonts come from brand.js. These defaults match that file
+   so the page still has contrast if the script does not run. */
+:root {
+  --color-background: #f4f1ea;
+  --color-surface: #fffdf8;
+  --color-ink: #1c1915;
+  --color-muted: #3f3a33;
+  --color-accent: #16352f;
+  --color-accent-text: #f4f1ea;
+  --color-line: #cfc6b8;
+  --color-focus: #0b3d91;
+  --color-link: #0c3f86;
+  --font-body: system-ui, "Segoe UI", sans-serif;
+  --font-heading: system-ui, "Segoe UI", sans-serif;
+  --space: 1rem;
+  --measure: 40rem;
+  --header-offset: 4.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  margin: 0 0 0.6rem;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-top: 0;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--color-link);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  padding: 0.6rem 0.8rem;
+  z-index: 2;
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+.wrap {
+  width: min(100% - 2rem, var(--measure));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-line);
+  z-index: 1;
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.4rem;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-link img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.6rem 0.15rem;
+}
+
+main {
+  padding-block: 1.5rem 2.5rem;
+}
+
+section {
+  scroll-margin-top: var(--header-offset);
+  padding-block: 0.5rem 1.25rem;
+}
+
+.lead {
+  font-size: 1.2rem;
+}
+
+.location,
+.service-area {
+  color: var(--color-muted);
+}
+
+.cards {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+}
+
+.cards li,
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  padding: 0.9rem 1rem;
+}
+
+.steps {
+  padding-left: 1.25rem;
+}
+
+.steps li {
+  margin-bottom: 0.45rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+  padding: 0.75rem 0.9rem 0;
+  font-weight: 700;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-top: 1px solid var(--color-line);
+  vertical-align: top;
+}
+
+th {
+  font-weight: 650;
+}
+
+.todo,
+.draft {
+  border: 2px solid var(--color-ink);
+  background: var(--color-surface);
+  padding: 0.75rem 0.9rem;
+  font-weight: 700;
+}
+
+form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 650;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-surface);
+  font-weight: 400;
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.consent {
+  font-weight: 400;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.consent input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  flex: 0 0 auto;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+button:hover {
+  text-decoration: underline;
+}
+
+.form-status {
+  min-height: 1.5rem;
+  font-weight: 650;
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-line);
+  padding-block: 1.25rem 2rem;
+}
+
+.site-footer .nav-list {
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  button {
+    justify-self: start;
+    min-width: 10rem;
+  }
+}
