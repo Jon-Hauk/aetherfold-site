@@ -94,6 +94,51 @@ def main() -> int:
     if not re.search(r'price:\s*""', brand):
         failures.append("brand.js prices should start empty")
 
+    visible = re.sub(r"<!--.*?-->", "", index, flags=re.S)
+    if "We do the job, or refer you to another provider." not in visible:
+        failures.append("how it works is missing the current referral step")
+    if "vetted provider" in visible.lower():
+        failures.append("visible copy still says a provider is vetted")
+    if "We check that it was handled." in visible:
+        failures.append("visible copy still claims a follow-up check")
+    if "We do the job, or we route it to a vetted provider." not in index:
+        failures.append("original vetted-provider wording is missing from the comment")
+    if "We check that it was handled." not in index:
+        failures.append("original follow-up wording is missing from the comment")
+
+    lead = re.search(r'<p class="lead">(.*?)</p>', index, flags=re.S)
+    if not lead or "outside our lane" not in lead.group(1).lower():
+        failures.append("the lead is missing the referral half")
+    if lead and "small it jobs" in lead.group(1).lower():
+        failures.append("the lead restates the heading")
+
+    if "pricingNote:" not in brand or "pricingCaption:" not in brand:
+        failures.append("brand.js should own the pricing note and caption")
+    if 'id="pricing-note"' not in index or 'id="pricing-caption"' not in index:
+        failures.append("the pricing note and caption have no brand.js hooks")
+    if "pricingNote.hidden = true" not in brand or "pricingCaption.hidden = true" not in brand:
+        failures.append("brand.js does not hide the pricing lines once prices are set")
+
+    consent_rule = re.search(r"\.consent label\s*\{([^}]*)\}", css)
+    if not consent_rule or "display: block" not in consent_rule.group(1):
+        failures.append("the consent label does not keep its text in one flow")
+    if consent_rule and "display: grid" in consent_rule.group(1):
+        failures.append("the consent label is still a grid")
+
+    launch = read("LAUNCH.md")
+    for needle in (
+        "noindex",
+        "TODO",
+        "novalidate",
+        "consent",
+        "domain, logo, prices, and contact",
+        "Oracle",
+        "recordingPolicyUrl",
+        "check_site.py",
+    ):
+        if needle not in launch:
+            failures.append(f"LAUNCH.md is missing {needle!r}")
+
     if failures:
         print("\n".join(failures))
         return 1

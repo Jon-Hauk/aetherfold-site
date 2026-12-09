@@ -4,7 +4,9 @@
  *
  * logoFile must be a file in this site (for example "assets/logo.svg").
  * Leave it empty until Jon picks a logo. Do not point it at a web address.
- * Prices stay blank until Jon sets them. email and phone stay empty until
+ * Prices stay blank until Jon sets them. While any price is blank, the
+ * pricing note and caption stay visible. Once every price is set, both
+ * are hidden. email and phone stay empty until
  * he chooses what to publish. recordingPolicyUrl stays empty until the
  * Recording Policy has a page to link to.
  */
@@ -39,6 +41,8 @@
       heading: "system-ui, \"Segoe UI\", sans-serif"
     },
     pricePlaceholder: "Not set",
+    pricingNote: "Prices are not set. Nothing in this table is a quote.",
+    pricingCaption: "Placeholder prices",
     prices: [
       { service: "IT support", price: "" },
       { service: "Network and system setup", price: "" },
@@ -156,6 +160,42 @@
       }
     }
     priceCells[p].textContent = amount;
+  }
+
+  var pricesAreSet = brand.prices.length > 0;
+  for (var s = 0; s < brand.prices.length; s += 1) {
+    if (!(brand.prices[s].price || "").trim()) {
+      pricesAreSet = false;
+      break;
+    }
+  }
+  var pricingNote = document.getElementById("pricing-note");
+  var pricingCaption = document.getElementById("pricing-caption");
+  var pricingRegion = document.getElementById("pricing-region");
+  if (pricesAreSet) {
+    if (pricingNote) {
+      pricingNote.hidden = true;
+      pricingNote.textContent = "";
+    }
+    if (pricingCaption) {
+      pricingCaption.hidden = true;
+      pricingCaption.textContent = "";
+    }
+    if (pricingRegion) {
+      pricingRegion.setAttribute("aria-label", "Prices");
+    }
+  } else {
+    if (pricingNote) {
+      pricingNote.hidden = false;
+      pricingNote.textContent = brand.pricingNote;
+    }
+    if (pricingCaption) {
+      pricingCaption.hidden = false;
+      pricingCaption.textContent = brand.pricingCaption;
+    }
+    if (pricingRegion) {
+      pricingRegion.setAttribute("aria-label", brand.pricingCaption);
+    }
   }
 
   var recordingSlot = document.getElementById("recording-policy-slot");

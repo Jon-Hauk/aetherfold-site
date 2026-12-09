@@ -20,6 +20,8 @@ The colours and fonts in `styles.css` match the starting values in `brand.js`, s
 | `logoAlt` | Alt text. Used when `logoReplacesWordmark` is true. |
 | `logoReplacesWordmark` | When false, the image sits beside the name and its alt text is empty. When true, the image replaces the name, so `logoAlt` must say the name. |
 | `prices` | One entry per priced service. Leave `price` as an empty string until Jon sets it. The table shows `pricePlaceholder` (`Not set`) for an empty price. |
+| `pricingNote` | The sentence above the table while any price is empty. Hidden once every price is set. The same sentence in the HTML is the no-script fallback. |
+| `pricingCaption` | The table caption while any price is empty. Hidden once every price is set. The same caption in the HTML is the no-script fallback. |
 | `contact.email` | Empty until an address is chosen. The page does not show one yet. |
 | `contact.phone` | Empty until a number is chosen. The page does not show one yet. |
 | `contact.note` | The line shown while email and phone are unpublished. |

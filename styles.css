@@ -263,6 +263,15 @@ textarea {
   flex: 0 0 auto;
 }
 
+/* The form labels above are grids so the caption sits over the field.
+   This label is one sentence, so the link stays in the line of text. */
+.consent label {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  font-weight: 400;
+}
+
 button {
   min-height: 44px;
   padding: 0.6rem 1rem;
