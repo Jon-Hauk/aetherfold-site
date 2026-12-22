@@ -3,165 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <meta name="description" content="Small IT jobs for small businesses in Edmonton, AB. Remote, drop-off, or on-site at your business.">
-  <title>Aetherfold</title>
+  <meta name="description" content="A remote IT checkup for small Alberta offices. Up to five computers, one page of what to fix first, $295.">
+  <title>Aetherfold | Remote IT checkups for small Alberta offices</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="home">
+<body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand-link" href="index.html">
-        <img id="logo" alt="" width="40" height="40" hidden>
-        <span id="wordmark" data-brand="name">Aetherfold</span>
-      </a>
+      <a class="brand-link" href="index.html"><img src="assets/logo.svg" alt="Aetherfold" width="147" height="40"></a>
       <nav aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#checkup">The checkup</a></li>
+          <li><a href="#other">Other work</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
         </ul>
       </nav>
     </div>
   </header>
+
   <main id="main">
-    <div class="wrap">
+    <div class="wrap hero">
       <section aria-labelledby="hero-title">
-        <h1 id="hero-title">Small IT jobs for small businesses</h1>
-        <p class="lead">When a job is outside our lane, <span data-brand="name">Aetherfold</span> connects you with the right provider.</p>
-        <p class="location"><span data-brand="location">Edmonton, AB</span></p>
-        <p class="service-area">Remote, drop-off, or on-site at your business.</p>
-        <p><a href="#contact">Contact</a></p>
+        <h1 id="hero-title">Know what to fix first in your office IT.</h1>
+        <p class="lead">One remote session, up to five computers, and a one&#8209;page list of what needs attention and why. $295&nbsp;CAD,&nbsp;fixed.</p>
+        <p><a class="button" href="mailto:jonhauk@aetherfold.ca?subject=Office%20checkup">Email about a checkup</a></p>
+        <p class="notice">AI assistants help run Aetherfold and can read messages sent to this address. Leave out passwords and sensitive records. <a href="privacy.html#ai">How that works, and how to avoid it</a>.</p>
       </section>
 
-      <section id="services" aria-labelledby="services-title">
-        <h2 id="services-title">Services</h2>
-        <p>These are small, scoped jobs. Basic IT and software come first.</p>
-        <ul class="cards">
+      <figure class="report" aria-labelledby="report-caption">
+        <figcaption id="report-caption">Sample report. The office is fictional.</figcaption>
+        <h2>Start with the backup</h2>
+        <p>Trades office, four computers</p>
+        <ol>
           <li>
-            <h3>IT support</h3>
-            <p>Help with day-to-day computer and software problems.</p>
+            <h3>Today</h3>
+            <p>The last six nightly backups failed because the destination is full. Recent quotes and invoices may be missing.</p>
           </li>
           <li>
-            <h3>Network and system setup</h3>
-            <p>Set up the computers, network, and systems a small office uses.</p>
+            <h3>This week</h3>
+            <p>Two computers are waiting on a restart to finish their updates.</p>
           </li>
           <li>
-            <h3>Microsoft 365 and admin</h3>
-            <p>Microsoft 365 setup and admin tasks on an account you control.</p>
+            <h3>When convenient</h3>
+            <p>The dispatch computer prints to an offline queue by default.</p>
           </li>
-          <li>
-            <h3>Custom software and automation</h3>
-            <p>Small custom software and automation for one defined job.</p>
-          </li>
-          <li>
-            <h3>Simple hardware repairs</h3>
-            <p>Diagnostics, memory, storage, and battery swaps, operating-system reinstalls, and data recovery from drives that still work. No board-level repair.</p>
-          </li>
-          <li>
-            <h3>Referrals</h3>
-            <p>If a job is outside our lane, we can refer you to another IT or security provider. You contract with that provider directly.</p>
-          </li>
-        </ul>
-      </section>
-
-      <section id="how" aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
-        <ol class="steps">
-          <li>Tell us the problem.</li>
-          <li>We scope it.</li>
-          <li>We do the job, or refer you to another provider.</li>
-          <!-- Restore once a provider is vetted:
-          <li>We do the job, or we route it to a vetted provider.</li>
-          <li>We check that it was handled.</li>
-          -->
         </ol>
-      </section>
-
-      <section id="pricing" aria-labelledby="pricing-title">
-        <h2 id="pricing-title">Pricing</h2>
-        <p id="pricing-note">Prices are not set. Nothing in this table is a quote.</p>
-        <div class="table-scroll" id="pricing-region" tabindex="0" role="region" aria-label="Placeholder prices">
-          <table>
-            <caption id="pricing-caption">Placeholder prices</caption>
-            <thead>
-              <tr>
-                <th scope="col">Service</th>
-                <th scope="col">Price</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">IT support</th>
-                <td data-price-for="IT support">Not set</td>
-              </tr>
-              <tr>
-                <th scope="row">Network and system setup</th>
-                <td data-price-for="Network and system setup">Not set</td>
-              </tr>
-              <tr>
-                <th scope="row">Microsoft 365 and admin</th>
-                <td data-price-for="Microsoft 365 and admin">Not set</td>
-              </tr>
-              <tr>
-                <th scope="row">Custom software and automation</th>
-                <td data-price-for="Custom software and automation">Not set</td>
-              </tr>
-              <tr>
-                <th scope="row">Simple hardware repairs</th>
-                <td data-price-for="Simple hardware repairs">Not set</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
-        <p data-brand="contactNote">Email and phone are not published yet.</p>
-        <p id="email-slot" hidden></p>
-        <p id="phone-slot" hidden></p>
-        <p class="todo">TODO: form handler. Submitting this form does not send the message anywhere.</p>
-        <form id="contact-form" action="#" method="post" novalidate>
-          <p>All fields are required.</p>
-          <label for="name">Name
-            <input id="name" name="name" type="text" autocomplete="name" required>
-          </label>
-          <label for="email">Email
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </label>
-          <label for="description">Short description
-            <textarea id="description" name="description" required></textarea>
-          </label>
-          <p class="consent">
-            <input id="consent" name="consent" type="checkbox" required>
-            <label for="consent">I agree that Aetherfold may use my name, email, and this description to reply to the inquiry. See the <a href="privacy.html">privacy policy</a>.</label>
-          </p>
-          <button type="submit">Send</button>
-          <p id="form-status" class="form-status" role="status"></p>
-        </form>
-      </section>
+        <p class="unchecked"><strong>Not checked:</strong> Wi-Fi and Microsoft 365 were outside the views shared. No test restore was done.</p>
+      </figure>
     </div>
+
+    <section id="checkup" class="band" aria-labelledby="checkup-title">
+      <div class="wrap">
+        <h2 id="checkup-title">The Remote Office Checkup</h2>
+        <div class="columns">
+          <div>
+            <h3>What we look at</h3>
+            <ul>
+              <li>How each computer is set up</li>
+              <li>Wi-Fi and printers</li>
+              <li>Whether backups are finishing</li>
+              <li>Microsoft 365, if you use it</li>
+            </ul>
+          </div>
+          <div>
+            <h3>How it goes</h3>
+            <p>You share your screen and stay in control. Plan for about three hours. If a small, reversible fix comes up, we agree on it first and check the result together.</p>
+            <p>The report says what we saw, what we couldn't verify, and what to do next.</p>
+          </div>
+          <div>
+            <h3>What it costs</h3>
+            <p>$295 CAD. No deposit, and payment is due 15 days after the invoice. GST is added only if Aetherfold is registered for it on the invoice date.</p>
+            <p>Anything beyond the checkup is quoted separately.</p>
+          </div>
+        </div>
+        <p class="limits"><strong>Not included:</strong> hardware repair, data recovery, security testing, emergency support, or work involving health or cardholder records. The checkup is for businesses in Alberta.</p>
+      </div>
+    </section>
+
+    <section id="other" class="wrap" aria-labelledby="other-title">
+      <h2 id="other-title">Need something else?</h2>
+      <p>Aetherfold also takes on small remote jobs, such as Microsoft 365 setup or automating a repetitive office task. Describe the job and you'll get a written scope and price before anything starts.</p>
+      <p>If the work needs someone else, we'll say so. With your permission, we can introduce you to a provider. You'd hire and pay them directly, and they don't pay us for the introduction.</p>
+    </section>
+
+    <section id="contact" class="wrap" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Jon Hauk runs Aetherfold from Edmonton. Email him with your business name, how many computers you have, and what's bothering you.</p>
+      <p class="address"><a href="mailto:jonhauk@aetherfold.ca">jonhauk@aetherfold.ca</a></p>
+      <p>Prefer to keep AI out of it? Send only your name and phone number and ask for a call.</p>
+    </section>
   </main>
+
   <footer class="site-footer">
     <div class="wrap">
-      <nav aria-label="Footer">
-        <ul class="nav-list">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-        </ul>
-      </nav>
-      <p><span data-brand="legalName">Aetherfold Ltd.</span></p>
-      <p><span data-brand="location">Edmonton, AB</span></p>
-      <p id="domain-slot" hidden></p>
+      <p>Aetherfold Ltd., Edmonton, AB</p>
+      <p><a href="privacy.html">Privacy policy</a></p>
     </div>
   </footer>
-  <script src="brand.js"></script>
 </body>
 </html>

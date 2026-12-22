@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Aetherfold">
+  <title>Aetherfold</title>
+  <!-- Left leg, upper face -->
+  <polygon points="256,56 256,261 33,456" fill="#16352f"/>
+  <!-- Left leg, folded lower face -->
+  <polygon points="256,261 145,456 33,456" fill="#4a7564"/>
+  <!-- Folded tip on the right -->
+  <polygon points="256,56 336,203 256,261" fill="#b7c9b8"/>
+  <!-- Right leg, outer face -->
+  <polygon points="256,261 336,203 479,456" fill="#7ea492"/>
+  <!-- Right leg, folded inner face -->
+  <polygon points="256,261 479,456 367,456" fill="#5c8674"/>
+</svg>

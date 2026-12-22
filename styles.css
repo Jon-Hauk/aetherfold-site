@@ -1,315 +1,81 @@
-/* Colours and fonts come from brand.js. These defaults match that file
-   so the page still has contrast if the script does not run. */
+/* Greens come from the Folded A mark in assets/mark.svg. System fonts only. */
 :root {
-  --color-background: #f4f1ea;
-  --color-surface: #fffdf8;
-  --color-ink: #1c1915;
-  --color-muted: #3f3a33;
-  --color-accent: #16352f;
-  --color-accent-text: #f4f1ea;
-  --color-line: #cfc6b8;
-  --color-focus: #0b3d91;
-  --color-link: #0c3f86;
-  --font-body: system-ui, "Segoe UI", sans-serif;
-  --font-heading: system-ui, "Segoe UI", sans-serif;
-  --space: 1rem;
-  --measure: 40rem;
-  --header-offset: 4.5rem;
+  --paper: #f4f1ea;
+  --sheet: #fffdf8;
+  --ink: #1c1915;
+  --muted: #4b463e;
+  --green: #16352f;
+  --green-mid: #4a7564;
+  --green-pale: #b7c9b8;
+  --line: #cfc6b8;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: auto;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--color-background);
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.5;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.6 system-ui, "Segoe UI", sans-serif;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-heading);
-  line-height: 1.2;
-  margin: 0 0 0.6rem;
-}
+h1, h2, h3 { color: var(--green); line-height: 1.15; margin: 0 0 .75rem; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.5rem); letter-spacing: -.025em; }
+h2 { font-size: 1.75rem; letter-spacing: -.01em; }
+h3 { font-size: 1.0625rem; }
+p, ul, ol { margin: 0 0 1rem; }
+a { color: var(--green); text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--green-mid); outline-offset: 3px; }
 
-h1 {
-  font-size: 2rem;
-}
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
 
-h2 {
-  font-size: 1.5rem;
-  margin-top: 0;
-}
+.skip { position: absolute; left: .5rem; top: -5rem; z-index: 2; background: var(--green); color: var(--paper); padding: .6rem .8rem; }
+.skip:focus { top: .5rem; }
 
-p,
-ul,
-ol {
-  margin: 0 0 1rem;
-}
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1rem; }
+.brand-link img { display: block; height: 40px; width: auto; }
+.nav-list { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: 0; padding: 0; }
+.nav-list a { display: block; padding-block: .6rem; text-decoration: none; }
+.nav-list a:hover { text-decoration: underline; }
 
-a {
-  color: var(--color-link);
-}
+.hero { display: grid; gap: 2.5rem; padding-block: 2.5rem 4rem; }
+.lead { font-size: 1.25rem; max-width: 34rem; }
+.button { display: inline-block; background: var(--green); color: var(--paper); padding: .8rem 1.3rem; font-weight: 650; text-decoration: none; }
+.button:hover { background: var(--green-mid); }
+.notice { color: var(--muted); font-size: .9375rem; max-width: 32rem; }
 
-a:hover {
-  text-decoration-thickness: 2px;
-}
+.report { margin: 0; background: var(--sheet); border: 1px solid var(--line); padding: 1.75rem; clip-path: polygon(0 0, calc(100% - 2.5rem) 0, 100% 2.5rem, 100% 100%, 0 100%); position: relative; }
+/* The folded corner echoes the logo. */
+.report::after { content: ""; position: absolute; top: 0; right: 0; border: 1.25rem solid; border-color: transparent transparent var(--green-pale) var(--green-pale); }
+.report figcaption { color: var(--muted); font-size: .875rem; margin: 0 2.5rem 1rem 0; }
+.report h2 { margin-bottom: .2rem; }
+.report ol { list-style: none; padding: 0; margin: 1.25rem 0; }
+.report li { border-top: 1px solid var(--line); padding-block: .9rem; }
+.report li h3 { margin-bottom: .2rem; }
+.report li p, .unchecked { margin: 0; }
+.unchecked { border-top: 2px solid var(--green); padding-top: .9rem; font-size: .9375rem; }
 
-:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-}
+.band { background: var(--green); color: var(--paper); padding-block: 3.5rem; }
+.band h2, .band h3 { color: inherit; }
+.band ul { padding-left: 1.1rem; }
+.columns { display: grid; gap: 1.5rem 3rem; margin-top: 1.5rem; }
+.limits { border-top: 1px solid var(--green-mid); padding-top: 1.25rem; margin: 1rem 0 0; max-width: 48rem; }
 
-.skip {
-  position: absolute;
-  left: 0.5rem;
-  top: -4rem;
-  background: var(--color-accent);
-  color: var(--color-accent-text);
-  padding: 0.6rem 0.8rem;
-  z-index: 2;
-}
+#other, #contact { padding-block: 3.5rem 0; }
+#contact { padding-bottom: 4rem; }
+#other p, #contact p, .policy { max-width: 42rem; }
+.address { font-size: 1.35rem; font-weight: 650; overflow-wrap: anywhere; }
 
-.skip:focus {
-  top: 0.5rem;
-}
+.policy { padding-block: 2rem 4rem; }
+.policy h1 { font-size: 2.5rem; }
+.policy h2 { font-size: 1.35rem; margin-top: 2.25rem; }
 
-.wrap {
-  width: min(100% - 2rem, var(--measure));
-  margin-inline: auto;
-}
+.site-footer { border-top: 1px solid var(--line); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding-block: 1.5rem; }
+.site-footer p { margin: 0; }
 
-.site-header {
-  position: sticky;
-  top: 0;
-  background: var(--color-background);
-  border-bottom: 1px solid var(--color-line);
-  z-index: 1;
-}
-
-.site-header .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding-block: 0.4rem;
-}
-
-.brand-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  color: var(--color-ink);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.brand-link img {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-}
-
-.nav-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-list a {
-  display: inline-block;
-  min-height: 44px;
-  padding: 0.6rem 0.15rem;
-}
-
-main {
-  padding-block: 1.5rem 2.5rem;
-}
-
-section {
-  scroll-margin-top: var(--header-offset);
-  padding-block: 0.5rem 1.25rem;
-}
-
-.lead {
-  font-size: 1.2rem;
-}
-
-.location,
-.service-area {
-  color: var(--color-muted);
-}
-
-.cards {
-  display: grid;
-  gap: 0.75rem;
-  list-style: none;
-  padding: 0;
-}
-
-.cards li,
-.panel {
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  padding: 0.9rem 1rem;
-}
-
-.steps {
-  padding-left: 1.25rem;
-}
-
-.steps li {
-  margin-bottom: 0.45rem;
-}
-
-.table-scroll {
-  overflow-x: auto;
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-caption {
-  text-align: left;
-  padding: 0.75rem 0.9rem 0;
-  font-weight: 700;
-}
-
-th,
-td {
-  text-align: left;
-  padding: 0.75rem 0.9rem;
-  border-top: 1px solid var(--color-line);
-  vertical-align: top;
-}
-
-th {
-  font-weight: 650;
-}
-
-.todo,
-.draft {
-  border: 2px solid var(--color-ink);
-  background: var(--color-surface);
-  padding: 0.75rem 0.9rem;
-  font-weight: 700;
-}
-
-form {
-  display: grid;
-  gap: 0.85rem;
-}
-
-label {
-  display: grid;
-  gap: 0.3rem;
-  font-weight: 650;
-}
-
-input,
-textarea,
-button {
-  font: inherit;
-  font-size: 1rem;
-  color: var(--color-ink);
-}
-
-input,
-textarea {
-  width: 100%;
-  padding: 0.6rem 0.7rem;
-  border: 1px solid var(--color-ink);
-  background: var(--color-surface);
-  font-weight: 400;
-}
-
-textarea {
-  min-height: 8rem;
-  resize: vertical;
-}
-
-.consent {
-  font-weight: 400;
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-}
-
-.consent input {
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-top: 0.2rem;
-  flex: 0 0 auto;
-}
-
-/* The form labels above are grids so the caption sits over the field.
-   This label is one sentence, so the link stays in the line of text. */
-.consent label {
-  display: block;
-  flex: 1;
-  min-width: 0;
-  font-weight: 400;
-}
-
-button {
-  min-height: 44px;
-  padding: 0.6rem 1rem;
-  border: 2px solid var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-accent-text);
-  font-weight: 700;
-}
-
-button:hover {
-  text-decoration: underline;
-}
-
-.form-status {
-  min-height: 1.5rem;
-  font-weight: 650;
-}
-
-.site-footer {
-  border-top: 1px solid var(--color-line);
-  padding-block: 1.25rem 2rem;
-}
-
-.site-footer .nav-list {
-  margin-bottom: 0.5rem;
-}
-
-@media (min-width: 40rem) {
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  .cards {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  button {
-    justify-self: start;
-    min-width: 10rem;
-  }
+@media (min-width: 56rem) {
+  .hero { grid-template-columns: 1.1fr 1fr; gap: 4rem; padding-block: 4rem 5.5rem; }
+  .columns { grid-template-columns: 1fr 1.3fr 1.2fr; }
 }
