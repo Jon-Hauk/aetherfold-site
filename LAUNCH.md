@@ -1,13 +1,17 @@
-# Pre-launch checklist
+# Launch
 
-Do this before the site is hosted or offered to search engines. Leave the skeleton as it is until each item is done.
+- [ ] Jon approves the home page and privacy policy.
+- [ ] Send a test email to jonhauk@aetherfold.ca and reply to it.
+- [ ] Replace "on publication" in `privacy.html` with the launch date.
+- [ ] Merge, then turn on GitHub Pages (branch `main`, folder `/`). On a free plan the repo has to be public first.
+- [ ] Set the custom domain to aetherfold.ca in Pages.
+- [ ] In Porkbun, change only the web records. Leave MX, autodiscover, DKIM, DMARC and every TXT record alone, because they run the email.
+  - Replace the root parking records with A records for 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153.
+  - Point the `www` CNAME at jon-hauk.github.io.
+- [ ] Turn on Enforce HTTPS once the certificate is issued.
+- [ ] Send another test email to confirm mail still works.
 
-- [ ] Remove the `noindex` meta from `index.html` and `privacy.html`.
-- [ ] Remove the TODO box above the contact form.
-- [ ] Remove `novalidate` from the contact form, wire the form handler, and keep the consent box required so an unchecked box does not send.
-- [ ] Fill `brand.js`: domain, logo, prices, and contact.
-- [ ] Replace the privacy-page placeholder with policy text the Oracle has approved.
-- [ ] Set `recordingPolicyUrl` so the Recording Policy link is filled in.
-- [ ] Run `python tests\check_site.py`.
+## Later
 
-See the comment in How it works before restoring the vetted-provider wording. That waits until a provider is actually vetted.
+- Add the phone number when VoIP.ms assigns it.
+- Bind insurance before the first paid session.
