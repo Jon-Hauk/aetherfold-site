@@ -1,8 +1,8 @@
 # Launch
 
-- [ ] Jon approves the home page and privacy policy.
+- [x] Jon approved the home page and privacy policy.
 - [ ] Send a test email to jonhauk@aetherfold.ca and reply to it.
-- [ ] Replace "on publication" in `privacy.html` with the launch date.
+- [x] Launch date set in `privacy.html` (December 21, 2026).
 - [ ] Merge, then turn on GitHub Pages (branch `main`, folder `/`). On a free plan the repo has to be public first.
 - [ ] Set the custom domain to aetherfold.ca in Pages.
 - [ ] In Porkbun, change only the web records. Leave MX, autodiscover, DKIM, DMARC and every TXT record alone, because they run the email.
@@ -14,4 +14,3 @@
 ## Later
 
 - Add the phone number when VoIP.ms assigns it.
-- Bind insurance before the first paid session.
