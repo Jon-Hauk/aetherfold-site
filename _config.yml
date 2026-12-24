@@ -1,0 +1,6 @@
+# GitHub Pages builds this site with Jekyll. Keep these repo-only files out of the published site.
+# Do not add a .nojekyll file: it turns Jekyll off and would publish every file again.
+exclude:
+  - README.md
+  - LAUNCH.md
+  - tests/
