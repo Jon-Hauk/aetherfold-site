@@ -62,7 +62,7 @@ a:hover { text-decoration-thickness: 2px; }
 .columns { display: grid; gap: 1.5rem 3rem; margin-top: 1.5rem; }
 .limits { border-top: 1px solid var(--green-mid); padding-top: 1.25rem; margin: 1rem 0 0; max-width: 48rem; }
 
-#other, #contact { padding-block: 3.5rem 0; }
+#other, #contact { padding-block: 3.5rem; }
 #contact { padding-bottom: 4rem; }
 #other p, #contact p, .policy { max-width: 42rem; }
 .address { font-size: 1.35rem; font-weight: 650; overflow-wrap: anywhere; }
