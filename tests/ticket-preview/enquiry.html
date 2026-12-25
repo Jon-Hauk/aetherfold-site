@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review how Aetherfold handles your support ticket.">
+  <title>Write a support ticket | Aetherfold</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="review">Preview only · Use fictional details. Nothing is submitted or saved by this form.</aside>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand-link" href="index.html"><img src="../../assets/logo.svg" alt="Aetherfold" width="147" height="40"></a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html#menu">Service menu</a></li>
+          <li><a href="index.html#checkup">Office checkup</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap"><div class="policy">
+    <p class="demo">Enquiry preview</p>
+<h1>Write a support ticket</h1>
+<p>Tell me what you wanted to do and what happened instead. I’ll review the options before we agree on any work or price.</p>
+<p class="warning"><strong>On launch, AI may read your ticket before I do.</strong> Leave out passwords, codes, payment details, names of other people, sensitive records and links. There’s no need to upload anything.</p>
+<p>Prefer no AI processing? Please leave the form blank and do not email us. An AI-free contact option is not available yet.</p>
+<form method="dialog" autocomplete="off" id="ticket">
+
+<label for="topic">What do you need help with?</label>
+<select name="topic" id="topic" required><option value="task-1">Help with a tech problem</option><option value="task-2">Set up email</option><option value="task-3">Connect a printer</option><option value="task-4">Install software</option><option value="task-5">Clean up a slow computer</option><option value="task-6">Configure Microsoft 365</option><option value="task-7">Automate a repetitive task</option><option value="task-8">Organize files</option><option value="task-9">Connect apps</option><option value="task-10">Set up an AI tool</option><option value="task-11">General enquiry</option></select>
+<label for="reply">Reply email</label>
+<input type="email" maxlength="254" required id="reply" name="reply" placeholder="office@example.com">
+<label for="issue">Brief description</label>
+<textarea rows="4" name="issue" id="issue" maxlength="800" required aria-describedby="limit" placeholder="Our printer works from two computers but not the third."></textarea>
+<small id="limit">Up to 800 characters. General descriptions only.</small>
+<input type="hidden" name="consent" value="">
+<div class="actions">
+<button id="send" class="button" type="submit" disabled>Send</button>
+<button type="button" id="terms" aria-haspopup="dialog" aria-controls="terms-dialog">Terms of Service</button>
+</div>
+<p id="result" tabindex="-1" role="status" class="notice">Open the terms and agree to enable Send. Send simulates submission.</p>
+<noscript>JavaScript is required to review and accept the terms.</noscript>
+</form>
+<p hidden id="exit" tabindex="-1">Draft discarded. Nothing was sent. <a href="index.html#menu">Return to services</a></p>
+<dialog id="terms-dialog" aria-labelledby="terms-title" aria-describedby="hint">
+<div class="dialog-inner">
+<header><h2 id="terms-title">Terms of Service</h2>
+<p id="hint" role="status">Scroll to the end to enable Agree.</p></header>
+<div id="scrollbox" tabindex="0" role="region" aria-label="Ticket terms" autofocus>
+<div id="notice">
+<p>Ticket terms v2.1 · 24 December 2026</p>
+<p>Aetherfold Ltd. uses your email, topic and message to assess your request and prepare a reply. AI assistants from OpenAI, Google, Anthropic or xAI (Grok) may process this information before Jon reviews it, including outside Canada in the United States.</p>
+<p>Depending on their settings, providers may use information for model improvement. If this is unacceptable, decline before submitting. A later handoff cannot undo earlier processing.</p>
+<p>If you want a human reply, you can ask for one. AI may still read the request first. If you want no AI processing, choose Deny and do not email us. We do not yet have an AI-free channel.</p>
+<p>This does not book work, authorize access, approve a referral or grant training rights over project records. Project permissions are separate. The <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a> explains retention, foreign processing and how to contact the director about your choices.</p>
+</div>
+<p><strong>Your choice</strong></p>
+<p>By agreeing, you accept AI-assisted handling of this enquiry. Agree returns you to your draft. Only Send submits it. We record the terms version and submission time with the ticket. Deny discards this draft.</p>
+</div>
+<div class="actions"><button type="button" class="button" id="agree" disabled>Agree</button>
+<button type="button" id="deny">Deny (exit)</button></div>
+</div>
+</dialog>
+
+</div></main>
+<footer class="site-footer"><div class="wrap"><p>Aetherfold Ltd., Edmonton, AB</p><a href="privacy.html#privacy-contact">Privacy contact</a></div></footer>
+<script src="ticket.js"></script>
+</body></html>
