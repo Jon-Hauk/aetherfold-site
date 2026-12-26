@@ -27,6 +27,7 @@ p, ul, ol { margin: 0 0 1rem; }
 a { color: var(--green); text-underline-offset: .15em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--green-mid); outline-offset: 3px; }
+#send:focus, #agree:focus, #exit:focus, #result:focus { outline: 3px solid var(--green); outline-offset: 3px; }
 
 .wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
 
