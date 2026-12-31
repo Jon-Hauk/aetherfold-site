@@ -47,6 +47,10 @@ def main() -> int:
     if "appointment_scheduled" in pixel or 'oaiq("measure"' in pixel:
         failures.append("conversion events must remain disabled")
     home, policy = pages["index.html"], pages["privacy.html"]
+    if home.count('href="https://bookings.cloud.microsoft/book/Aetherfold%40aetherfold.ca/s/') != 1 or 'id="bookings"' not in policy:
+        failures.append("expected a Microsoft Bookings link and privacy disclosure")
+    if any("appointment_scheduled" in html or "onclick=" in html.lower() for html in pages.values()):
+        failures.append("booking links must not trigger conversion events")
     if home.count("$295") < 2 or re.search(r"\$(?!295\b)\d", home):
         failures.append("index.html: price is not $295 throughout")
     if "AI assistants" not in home.split("</section>")[0]:

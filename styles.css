@@ -65,6 +65,17 @@ a:hover { text-decoration-thickness: 2px; }
 #other, #contact { padding-block: 3.5rem; }
 #contact { padding-bottom: 4rem; }
 #other p, #contact p, .policy { max-width: 42rem; }
+#book {
+  max-width: 42rem;
+  margin-block: 1.5rem 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-top: .25rem solid var(--green-mid);
+  scroll-margin-top: 1.5rem;
+}
+#book h3 { font-size: 1.4rem; }
+#book .notice { margin: 0; }
 .address { font-size: 1.35rem; font-weight: 650; overflow-wrap: anywhere; }
 
 .policy { padding-block: 2rem 4rem; }
